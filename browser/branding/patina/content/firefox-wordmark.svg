@@ -1,0 +1,8 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<!-- Patina placeholder wordmark: plain text, same viewBox as the unofficial wordmark it replaces. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 99">
+  <style>:root { color-scheme: light dark }</style>
+  <text x="0" y="78" font-family="Segoe UI, system-ui, sans-serif" font-size="88" font-weight="600" fill="context-fill light-dark(#20123a, #fbfbfe)">Patina</text>
+</svg>
