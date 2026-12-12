@@ -10,17 +10,10 @@ mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-patina
 # --- Branding / identity --------------------------------------------------
 ac_add_options --with-branding=browser/branding/patina
 ac_add_options --with-app-name=patina
-# Basename/vendor/profile: profile lives in %APPDATA%\Patina, never in
-# %APPDATA%\Mozilla\Firefox (the Windows path is <vendor>\<basename> unless
-# MOZ_APP_PROFILE is set; see toolkit/xre/nsXREDirProvider.cpp).
+# Basename "Patina". browser/moz.configure derives vendor/profile "Patina"
+# (profile in %APPDATA%\Patina) and UA name "Firefox" from it, because those
+# are project flags a mozconfig isn't allowed to set.
 ac_add_options --with-app-basename=Patina
-ac_add_options MOZ_APP_VENDOR=Patina
-ac_add_options MOZ_APP_PROFILE=Patina
-# Keep the UA identical to Firefox ("... Gecko/20100101 Firefox/164.0"):
-# with an empty UA name nsHttpHandler would use the basename and send
-# "Patina/164.0" instead of the Firefox token, which breaks site and AMO
-# compatibility. MOZ_APP_ID stays Firefox's (browser/moz.configure).
-ac_add_options MOZ_APP_UA_NAME=Firefox
 
 # --- Safe Browsing ---------------------------------------------------------
 # Self-built Firefox has no Google Safe Browsing key, so the google4/google5
