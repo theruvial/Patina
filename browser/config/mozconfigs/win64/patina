@@ -1,0 +1,39 @@
+# Patina release build for Windows x64 (local, non-automation).
+# Use with: MOZCONFIG=browser/config/mozconfigs/win64/patina ./mach build
+#
+# Mirrors the settings of Mozilla's shippable win64 builds (optimized, release,
+# cross-language LTO, PGO) but with Patina branding and its own profile folder.
+# Added 2026-12-12 for the first Patina build.
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-patina
+
+# --- Branding / identity --------------------------------------------------
+ac_add_options --with-branding=browser/branding/patina
+ac_add_options --with-app-name=patina
+# Basename/vendor/profile: profile lives in %APPDATA%\Patina, never in
+# %APPDATA%\Mozilla\Firefox (the Windows path is <vendor>\<basename> unless
+# MOZ_APP_PROFILE is set; see toolkit/xre/nsXREDirProvider.cpp).
+ac_add_options --with-app-basename=Patina
+ac_add_options MOZ_APP_VENDOR=Patina
+ac_add_options MOZ_APP_PROFILE=Patina
+# Keep the UA identical to Firefox ("... Gecko/20100101 Firefox/164.0"):
+# with an empty UA name nsHttpHandler would use the basename and send
+# "Patina/164.0" instead of the Firefox token, which breaks site and AMO
+# compatibility. MOZ_APP_ID stays Firefox's (browser/moz.configure).
+ac_add_options MOZ_APP_UA_NAME=Firefox
+
+# --- Release-grade code generation ----------------------------------------
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --enable-lto=cross
+# Local 3-stage PGO: mach builds obj-patina/instrumented, runs
+# build/pgo/profileserver.py, then rebuilds with the profile.
+ac_add_options MOZ_PGO=1
+
+# --- Things a local, self-updating-free build doesn't need -----------------
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-default-browser-agent
+ac_add_options --disable-maintenance-service
