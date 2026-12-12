@@ -22,6 +22,12 @@ ac_add_options MOZ_APP_PROFILE=Patina
 # compatibility. MOZ_APP_ID stays Firefox's (browser/moz.configure).
 ac_add_options MOZ_APP_UA_NAME=Firefox
 
+# --- Safe Browsing ---------------------------------------------------------
+# Self-built Firefox has no Google Safe Browsing key, so the google4/google5
+# providers never update. Thea's own key (restricted to the Safe Browsing API)
+# lives OUTSIDE the repo; only this path is committed, never the key.
+ac_add_options --with-google-safebrowsing-api-keyfile=C:/mozilla-source/keys/sb-gapi.data
+
 # --- Release-grade code generation ----------------------------------------
 ac_add_options --enable-release
 ac_add_options --enable-optimize
