@@ -73,3 +73,14 @@ pref("browser.discovery.enabled", false);                  // personalised exten
 // new-site process pay the full launch cost, so it was not adopted.
 pref("browser.newtab.preload", false);
 pref("dom.ipc.processPrelaunch.fission.number", 1);
+
+// --- Safe Browsing: lists our own API key can download ----------------------
+// Firefox's default google5 list set also names goog-badbinurl-proto (mwb-4b)
+// and goog-downloadwhite-proto (csdda-32b). Google answers 404 for those two
+// to any key that is not Mozilla's, and one 404 fails the whole batch update,
+// so with the default set NO list downloads and Safe Browsing sits in back-off
+// (seen 2026-12-13: test phishing/malware pages loaded with no warning).
+// This keeps every list a non-Mozilla key can get. It does not weaken Safe
+// Browsing: without it nothing is protected at all. Download reputation for
+// binaries (the two dropped lists) needs Mozilla's key either way.
+pref("browser.safebrowsing.provider.google5.lists", "goog-phish-proto,googpub-phish-proto,goog-malware-proto,goog-unwanted-proto,goog-harmful-proto,goog-globalcache-proto");
