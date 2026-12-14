@@ -19,7 +19,7 @@ ac_add_options --with-app-basename=Patina
 # Self-built Firefox has no Google Safe Browsing key, so the google4/google5
 # providers never update. Thea's own key (restricted to the Safe Browsing API)
 # lives OUTSIDE the repo; only this path is committed, never the key.
-ac_add_options --with-google-safebrowsing-api-keyfile=C:/mozilla-source/keys/sb-gapi.data
+ac_add_options --with-google-safebrowsing-api-keyfile=X:/mozilla-source/keys/sb-gapi.data
 
 # --- Release-grade code generation ----------------------------------------
 ac_add_options --enable-release
