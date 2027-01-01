@@ -1,0 +1,8 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Opens YouTube videos in the TeslaTube app. The files in extension/ are copies (MIT) from
+# https://github.com/theruvial/TeslaTube; change them there.
+
+JAR_MANIFESTS += ["jar.mn"]
