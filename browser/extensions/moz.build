@@ -11,4 +11,8 @@ DIRS += [
     "newtab",
 ]
 
+# The TeslaTube app exists for the Mac only.
+if CONFIG["OS_TARGET"] == "Darwin":
+    DIRS += ["teslatube"]
+
 JAR_MANIFESTS += ["jar.mn"]
