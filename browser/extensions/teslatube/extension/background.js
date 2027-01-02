@@ -55,7 +55,7 @@ browser.tabs.onRemoved.addListener(id => { fresh.delete(id); at.delete(id); retu
 browser.webNavigation.onCommitted.addListener(n => {
   if (n.frameId) return;
   if (n.url !== "about:blank") fresh.delete(n.tabId);
-  at.set(n.tabId, n.url);
+  if (/^https?:\/\/([a-z0-9-]+\.)*youtube\.com\//i.test(n.url)) at.set(n.tabId, n.url); else at.delete(n.tabId);
   returned(n);
 });
 
